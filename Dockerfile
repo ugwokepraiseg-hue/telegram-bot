@@ -3,6 +3,8 @@ FROM node:26-alpine
 RUN echo "os-refresh 2026-12-29" && apk upgrade --no-cache
 WORKDIR /app
 COPY artifacts/telegram-bot/package.json ./package.json
+# Override transitive vulnerable versions pulled in by node-telegram-bot-api; no bot code changes.
+RUN npm pkg set 'overrides.form-data=2.5.6' 'overrides.uuid=11.1.1'
 RUN npm install --omit=dev express@^5.2.1
 COPY artifacts/telegram-bot/src/bot.js ./bot.js
 ENV NODE_ENV=production
